@@ -61,7 +61,7 @@ await loadAssets().catch(e=>console.warn('asset load warn:',e.message));
 const r1=readSchematicFile('model.bloxdschem',bytes);
 if(!r1.sch||r1.kind!=='bloxdschem')throw new Error('magic+ext routing failed: '+(r1.error||r1.kind));
 if(r1.sch.cells.size!==voxels.size)throw new Error('mapped cells '+r1.sch.cells.size);
-// Same bytes WITHOUT the four-zero magic must still decode via the extension path.
+// Same bytes WITHOUT the 4-byte header must still decode via the extension path.
 const r2=readSchematicFile('model.bloxdschem',bytes.subarray(4));
 if(!r2.sch)throw new Error('no-magic .bloxdschem routing failed: '+r2.error);
 // JSON text schematics keep working.
